@@ -25,7 +25,7 @@ pip install -r requirements.txt
 
 ### 3. Run the Flask Server
 ```bash
-python app.py
+py app.py
 ```
 
 ### 4. Open in Browser
