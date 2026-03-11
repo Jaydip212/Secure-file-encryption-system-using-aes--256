@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Decrypt File - SecureCrypt{% endblock %}
+
+{% block content %}
+<div class="glass-card auth-form" style="max-width: 500px;">
+    <div style="text-align: center; margin-bottom: 2rem;">
+        <i class="ph-fill ph-shield-check" style="font-size: 4rem; color: var(--success); margin-bottom: 1rem;"></i>
+        <h2>Ready to Decrypt</h2>
+        <p style="color: var(--text-muted); margin-top: 0.5rem;">You are about to decrypt and download your secured
+            file. Your server-side AES key will be used to generate the original file.</p>
+    </div>
+
+    <div style="background: rgba(0,0,0,0.2); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+        <div style="margin-bottom: 0.8rem; display: flex; justify-content: space-between;">
+            <span style="color: var(--text-muted);">Filename:</span>
+            <span style="font-weight: 500; word-break: break-all; margin-left: 1rem;">{{ file.original_filename
+                }}</span>
+        </div>
+        <div style="margin-bottom: 0.8rem; display: flex; justify-content: space-between;">
+            <span style="color: var(--text-muted);">Encryption:</span>
+            <span class="text-success" style="font-weight: 600;">AES-256-CBC</span>
+        </div>
+        <div style="display: flex; justify-content: space-between;">
+            <span style="color: var(--text-muted);">Stored as:</span>
+            <span
+                style="color: var(--accent-color); font-family: monospace; font-size: 0.85rem; word-break: break-all; margin-left: 1rem;">{{
+                file.encrypted_filename }}</span>
+        </div>
+    </div>
+
+    <form method="POST" action="{{ url_for('decrypt', file_id=file.id) }}">
+        <button type="submit" class="btn-primary btn-success"
+            style="display: flex; justify-content: center; align-items: center; gap: 0.5rem; width: 100%; font-size: 1.1rem; padding: 1rem;">
+            <i class="ph-bold ph-lock-key-open"></i> Decrypt & Download
+        </button>
+    </form>
+
+    <div style="text-align: center; margin-top: 1.5rem;">
+        <a href="{{ url_for('dashboard') }}"
+            style="color: var(--text-muted); text-decoration: none; font-size: 0.95rem; transition: color 0.3s;">Cancel</a>
+    </div>
+</div>
+{% endblock %}

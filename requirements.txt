@@ -1,0 +1,7 @@
+flask
+pycryptodome
+bcrypt
+flask-login
+werkzeug
+flask-wtf
+email-validator

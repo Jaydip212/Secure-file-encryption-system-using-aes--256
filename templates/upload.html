@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Upload File - SecureCrypt{% endblock %}
+
+{% block content %}
+<div class="glass-card" style="max-width: 600px; margin: 0 auto;">
+    <h2 style="margin-bottom: 0.5rem;">Secure File Upload</h2>
+    <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 0.95rem;">Files will be automatically encrypted
+        with AES-256 before storage.</p>
+
+    <form method="POST" action="{{ url_for('upload') }}" enctype="multipart/form-data" id="upload-form">
+        <div class="upload-area" id="drop-zone">
+            <i class="ph ph-cloud-arrow-up upload-icon"></i>
+            <h3 id="upload-text">Click or drag file to this area</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem;">Maximum file size: 10MB</p>
+            <input type="file" name="file" id="file-input" required>
+        </div>
+
+        <div id="file-info"
+            style="display: none; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 8px; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem;">
+            <i class="ph ph-file" style="font-size: 1.5rem; color: var(--accent-color);"></i>
+            <span id="file-name" style="flex: 1; word-break: break-all;"></span>
+            <span id="file-size" style="color: var(--text-muted); font-size: 0.85rem;"></span>
+        </div>
+
+        <button type="submit" class="btn-primary" id="submit-btn"
+            style="display: flex; justify-content: center; align-items: center; gap: 0.5rem;" disabled>
+            <i class="ph-bold ph-lock-key"></i> Encrypt & Upload
+        </button>
+    </form>
+</div>
+{% endblock %}

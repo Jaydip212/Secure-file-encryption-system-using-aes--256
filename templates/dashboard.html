@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - SecureCrypt{% endblock %}
+
+{% block content %}
+<div class="glass-card">
+    <div class="dashboard-header">
+        <h2>Your Encrypted Files</h2>
+        <a href="{{ url_for('upload') }}" class="btn-primary"
+            style="width: auto; padding: 0.6rem 1.2rem; display: flex; align-items: center; gap: 0.5rem;">
+            <i class="ph-bold ph-upload-simple"></i> Upload New File
+        </a>
+    </div>
+
+    {% if files %}
+    <div style="overflow-x: auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Filename</th>
+                    <th>Encryption</th>
+                    <th>Upload Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for file in files %}
+                <tr>
+                    <td style="font-weight: 500;">
+                        <i class="ph ph-file-text"
+                            style="color: var(--accent-color); margin-right: 0.5rem; vertical-align: middle;"></i>
+                        {{ file.original_filename }}
+                    </td>
+                    <td><span
+                            style="background: rgba(16, 185, 129, 0.1); color: var(--success); padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600;"><i
+                                class="ph-bold ph-lock-key"></i> AES-256</span></td>
+                    <td style="color: var(--text-muted); font-size: 0.9rem;">{{ file.upload_date }}</td>
+                    <td class="action-links">
+                        <a href="{{ url_for('decrypt', file_id=file.id) }}" class="btn-primary"
+                            style="padding: 0.4rem 0.8rem; font-size: 0.85rem; width: auto; display: inline-flex; align-items: center; gap: 0.3rem;">
+                            <i class="ph-bold ph-download-simple"></i> Decrypt
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div style="text-align: center; padding: 3rem 1rem; color: var(--text-muted);">
+        <i class="ph ph-folder-open" style="font-size: 4rem; opacity: 0.5; margin-bottom: 1rem;"></i>
+        <h3>No files uploaded yet.</h3>
+        <p style="margin-top: 0.5rem;">Secure your first file by uploading it to our encrypted vault.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
